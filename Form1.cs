@@ -15,15 +15,19 @@ namespace ChangeCalc
             // 每次計算前先重設顯示金額的 Label 文字
             lblChange.Text = "";
             // 宣告變數存放商品金額
-            int price = int.Parse(txtPrice.Text);
+            int price ;
             // 宣告變數存放客人付錢的金額
-            int paid = int.Parse(txtPaid.Text);
+            int paid;
 
             // 用 int.TryParse 判斷兩個輸入是否都是整數，避免輸入非數字時當機
             if (!int.TryParse(txtPrice.Text, out price) || !int.TryParse(txtPaid.Text, out paid))
             {
                 // 金額不足時顯示提醒資訊
                 lblChange.Text = "請輸入數字";
+            }
+            else if (paid <0|| price<0)
+            {
+                lblChange.Text = "請輸入整數金額";
             }
             else if (paid < price)
             {
@@ -40,7 +44,7 @@ namespace ChangeCalc
                 lblChange.Text = "應找：" + change + " 元";
 
                 // 宣告面額陣列，由大到小排列
-                int[] coins = { 1000,500,100,10, 5, 1 };
+                int[] coins = { 1000, 500, 100, 50,10, 5, 1 };
 
                 // 用 for 迴圈檢查每種面額
                 for (int i = 0; i < coins.Length; i++)
